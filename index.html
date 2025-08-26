@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#ffe6f2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+  overflow:hidden;
+}
+.screen { display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+.screen.active { display:flex; }
+.birthday-text { font-family:'Dancing Script',cursive; font-size:3rem; font-weight:700; color:#ff1493; text-shadow:2px 2px #ffb6c1; }
+img { max-width:80%; height:auto; }
+.instruction,.tap { margin-top:15px; font-size:1.2rem; color:#cc0066; font-weight:600; }
+.next-btn {
+  margin-top:20px;
+  padding:10px 20px;
+  background:#ff66b2;
+  color:white;
+  border:none;
+  border-radius:25px;
+  font-size:1rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+.next-btn:hover { background:#e60073; }
+.letter-box{
+  margin-top:20px;
+  background:#fff;color:#333;
+  padding:20px;
+  border-radius:10px;
+  text-align:left;
+  font-size:0.9rem;
+  line-height:1.4;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+.letter-box h3{margin-top:0;}
+.letter-box p span{font-weight:600; color:#d63384;}
+@media(max-width:600px){ .birthday-text{ font-size:2.2rem; } img{ max-width:90%; } }
+</style>
+</head>
+<body>
+
+<div class="screen active" id="start-screen">
+  <h1 class="birthday-text">?? Happy Birthday ??</h1>
+</div>
+
+<div class="screen" id="cake-screen">
+  <img src="https://i.ibb.co/4PJ0VgT/pink-cake.png" alt="Cake" class="cake" id="cake">
+  <p class="instruction">Cut the Cake ??</p>
+</div>
+
+<div class="screen" id="surprise-screen">
+  <h2>Here’s your surprise!</h2>
+  <p class="tap">Tap to view ??</p>
+</div>
+
+<div class="screen" id="envelope-screen">
+  <img src="https://i.ibb.co/7K2Q3nZ/envelope.png" alt="Envelope" class="envelope" id="envelope">
+  <div class="letter-box">
+    <h3>?? Special Letter</h3>
+    <p>
+      Pyari Bestie, ??<br><br>
+      Zindagi ke iss safar mein teri dosti meri sabse badi blessing hai. ??<br>
+      Dua hai Allah tera har din khushiyon aur muskaan se bhara rakhe. ??<br><br>
+      ?? Happy Birthday meri jaan dost ??
+    </p>
+    <p style="margin-top:15px;">
+      <span>?? Islamic Birthday Dua ??</span><br>
+      Ya Allah, meri dost ki hifazat farishte karte rahein, ??<br>
+      Har mushkil asaan ho, aur har dua qubool ho. ??<br>
+      Uski zindagi chand sitaron ki tarah roshan ho. ???<br><br>
+      ?? Janamdin Mubarak ho, Bestie ??
+    </p>
+    <button class="next-btn" id="nextBtn">Next</button>
+  </div>
+</div>
+
+<div class="screen" id="teddy-screen">
+  <img src="https://i.ibb.co/MGdThMc/teddy.png" alt="Teddy" class="teddy">
+  <p class="tap">Tap ??</p>
+</div>
+
+<div class="screen" id="wish-screen">
+  <h2>?? Wish You Happy Birthday ??</h2>
+  <p>Enjoy your special day! ???</p>
+</div>
+
+<script>
+let screens=document.querySelectorAll(".screen");
+let current=0;
+function showScreen(index){ screens.forEach((s,i)=>s.classList.toggle("active",i===index)); current=index; }
+function nextScreen(){ if(current<screens.length-1){ showScreen(current+1); } }
+
+setTimeout(()=>nextScreen(),2000);
+
+document.getElementById("cake").addEventListener("click",()=>{ setTimeout(nextScreen,1000); });
+
+document.getElementById("nextBtn").addEventListener("click",nextScreen);
+
+document.querySelectorAll(".tap").forEach(el=>el.addEventListener("click",nextScreen));
+</script>
+
+</body>
+</html>?
